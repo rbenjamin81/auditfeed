@@ -7,6 +7,7 @@ const { STARTERS, CLIPS, hash } = new Function(
 const NARRATOR = "af_heart", CALLERS = { "Big Mike, warehouse": "am_michael", "Renee, audit manager": "af_bella" };
 // Accounting abbreviations are said letter by letter.
 const spoken = t => t.replace(/[’‘]/g, "'").replace(/[“”]/g, '"').replace(/\n+/g, " ")
+  .replace(/\$([\d,]+) (?=bond\b|gap\b|police car\b)/g, "$1 dollar ") // "a 100,000 dollar bond", not "dollars"
   .replace(/\bFOB\b/g, "[FOB](/ˌɛfˌOˈbi/)").replace(/\bEPS\b/g, "[EPS](/ˌiˌpiˈɛs/)");
 const lines = new Map();
 const add = (raw, voice) => lines.set(hash(raw), { key: hash(raw), text: spoken(raw), voice });
