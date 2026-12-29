@@ -1,0 +1,37 @@
+# Records narration for any new line in index.html and puts the audio on the "voices" branch for review.
+name: Record voices
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [index.html, "voices/**", ".github/workflows/voices.yml"]
+permissions:
+  contents: write
+concurrency: voices
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Install
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -qq -y espeak-ng ffmpeg
+          pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -q "kokoro==0.9.4" soundfile
+      - name: Record
+        run: |
+          set -o pipefail
+          node voices/extract.mjs > /tmp/lines.json
+          python voices/record.py /tmp/lines.json 2>&1 | tee voices/last-run.log
+      - name: Save to the voices branch
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B voices
+          git add -A audio voices 2>/dev/null || git add -A voices
+          git commit -qm "Record voices (${{ job.status }})" || exit 0
+          git push -f origin voices
