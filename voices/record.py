@@ -10,7 +10,9 @@ index = {}
 for n, l in enumerate(lines, 1):
     out = f"audio/{l['key']}.mp3"
     if not os.path.exists(out):
-        parts = [np.asarray(r.audio) for r in pipe(l["text"], voice=l["voice"], speed=1.05)]
+        takes = list(pipe(l["text"], voice=l["voice"], speed=1.05))
+        print("   says:", " ".join(r.phonemes for r in takes))
+        parts = [np.asarray(r.audio) for r in takes]
         sf.write("/tmp/line.wav", np.concatenate(parts), 24000)
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", "/tmp/line.wav",
                         "-af", "loudnorm=I=-17:TP=-1.5", "-ar", "24000", "-ac", "1", "-b:a", "56k", out], check=True)
