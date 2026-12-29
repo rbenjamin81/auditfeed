@@ -774,12 +774,38 @@ function cleanCard(o){
   if(choices.every((c,i)=>new RegExp("^\\(?"+"ABCD"[i]+"[).:]\\s*","i").test(c)))choices=choices.map(c=>c.replace(/^\(?[A-D][).:]\s*/i,""));
   if(new Set(choices.map(c=>c.toLowerCase())).size<4)throw "has two identical choices";
   const verdict=str(o.verdict??o.explanation); if(!verdict)throw 'is missing "verdict"';
-  const f=str(o.format).toLowerCase(), format=/slack/.test(f)?"slack":/aita|reddit/.test(f)?"aita":/mail/.test(f)&&!/voice/.test(f)?"email":/voice/.test(f)?"voicemail":/text|sms/.test(f)?"text":Array.isArray(scenario)?"slack":"aita";
+  const f=str(o.format).toLowerCase(), format=/slack|teams/.test(f)?"slack":/aita|reddit/.test(f)?"aita":/mail|memo/.test(f)&&!/voice/.test(f)?"email":/voice/.test(f)?"voicemail":/text|sms/.test(f)?"text":Array.isArray(scenario)?"slack":"aita";
   const area=str(o.area).toUpperCase().replace(/^AREA\s*/,"").replace(/^[1-4]$/,d=>["I","II","III","IV"][d-1]);
   const c={exam,module,topic,format,title:str(o.title)||str(o.headline),from:str(o.from),scenario,question,choices,answer,verdict,trap:str(o.trap),rule:str(o.rule??o.mnemonic)};
   if((AREAS[exam]||{})[area])c.area=area;
   if(/\b(both|all|none|neither) of the (above|below)|\b(choice|option|answer)s? [A-D]\b/i.test(choices.join(" ")+" "+verdict+" "+c.trap))c.fixed=true;
-  c.id=cardId(c);return c;
+  c.id=cardId(c); // hash the text as pasted, before any reshaping, so card IDs never change
+  if(typeof c.scenario==="string"){if(format==="slack")splitThread(c);else if(format==="email"&&!c.from)splitHeader(c)}
+  return c;
+}
+// "Name (role): message" lines become chat messages. A line above the first message is the channel name.
+function splitThread(c){
+  const msgs=[], top=[];
+  for(const line of c.scenario.split(/\n+/).map(x=>x.trim()).filter(Boolean)){
+    const m=/^#/.test(line)?null:/^(.{1,60}?):\s+(.+)$/.exec(line);
+    if(m)msgs.push({from:m[1],text:m[2]});
+    else if(msgs.length)msgs[msgs.length-1].text+="\n"+line;
+    else top.push(line);
+  }
+  if(msgs.length<2||top.length>1)return;
+  c.scenario=msgs;if(top.length)c.title=top[0];
+}
+// A pasted From/Subject header fills the email's own header instead of repeating in the body.
+function splitHeader(c){
+  const lines=c.scenario.split("\n"), keep=[];let i=0,from="",subj="";
+  for(;i<lines.length;i++){
+    const m=/^\s*(from|to|cc|date|subject|re):\s*(.*)$/i.exec(lines[i]);if(!m)break;
+    const k=m[1].toLowerCase();
+    if(k==="from")from=m[2].trim();else if(k==="subject"||k==="re")subj=m[2].trim();else keep.push(lines[i].trim());
+  }
+  const body=lines.slice(i).join("\n").trim();
+  if(!from||!body)return;
+  c.from=from;c.title=c.title||subj;c.scenario=[...keep,"",body].join("\n").trim();
 }
 function importText(text){
   const {items,cut}=parseBatch(text);
