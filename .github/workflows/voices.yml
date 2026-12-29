@@ -19,8 +19,9 @@ jobs:
       - name: Install
         run: |
           sudo apt-get update -qq && sudo apt-get install -qq -y espeak-ng ffmpeg
-          pip install -q torch --index-url https://download.pytorch.org/whl/cpu
-          pip install -q "kokoro==0.9.4" soundfile
+          pip install -q "torch==2.7.1" --index-url https://download.pytorch.org/whl/cpu
+          pip install -q "kokoro==0.9.4" "transformers<5" soundfile
+          pip freeze | grep -iE "^(torch|transformers|kokoro|misaki|numpy|spacy)="
       - name: Record
         run: |
           set -o pipefail
