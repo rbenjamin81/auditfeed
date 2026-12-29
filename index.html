@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AuditFeed</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="CPA exam scenarios in a feed that remembers what you miss.">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="AuditFeed">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#10152B">
+<meta name="color-scheme" content="dark">
+<link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAMAAAAKE/YAAAAAYFBMVEX31IPzzoDyy33wy3/wy37wy33vy37vyn7vyX3uyX3nwnresl/ZrlnZrljZrlfQsG/UqVjXe1DKQzBJREBIQ0DWPSzWOyvWOSqDKysWGS0RFisRFSsQFSsPFSsMEioECyeOEwNoAAAEFklEQVR42u3cjXKjIBAHcKhwoCZR83laje//lodpZxoVk8XKinO7D9D5DYP7h02V1RssRmhCE5rQhCY0oQlNaEITmtCEJjShCU1oQhOa0IQmNKEJTWhCE5rQhA4XXTlWEOi7Y1Wf66Or0rHuq690dS9zx/rbVgGg051Tpae2XB+927uVd7UP9C4/+90hPtCHNC/v1cbQ+9yz2gvaqIvWY8r4QRu1z8bnCe23hXhDP9ROZ5bP5dG7/cGt9qbxNS5nlgbshqKNYudYpoU4VdW2TbUg+nBIk0Q7Vazjj8SpsvxUw55eEPqwSyIeOdcf7lSMsQwWpRD0IdVcSOFeyqniOGb8BFGDTnlxNIc8o2LBIGoIOsEyGzVPAAcACJorgVYxA4QSAJ35QKuuw1j+rmJZ3SyATjygdWR6BeN6jP4A7I910JLrtCjyhI2bUgx4FFdBS5ZfbqYuRTR6xkNFa1YYsKnb7agjtQm0ZrkhX7u63Aout4DWLP0Sf6nTwdMYJFrz9HK7/KALFj5ac/1ktuyPANEy0scn8ybQSpjG8WTexPaQvG/uHsTQ0ZqNzMdu+UNGPxp033xJhuePwNCmQd+u78yBofsN+ss83NChoTVP+ubr9WYxB4U2oXIcbujcYg4JPQwVW4cODT0KlUlzQGhLqBRMqqDRtlBRE3OJUNCWUDlqrkXIaFiooKGnhhfvQ2XS7B09ObyYEypI6BfDixmhgoP+GV7w6QGljBQwVFDQsje8kA6hwqVYCa358/CCCQUPFaFWQqvo6VI9KXEJFQR013sv79bPKVRQ0MVgEjBWu4UKPtqmdgwVFHT+5glzDRWUBzHpg4ZqHTmGCk7LGzSGvloJ7hgqGOix6lmtbA2aS7Eyurv1Ta+1Zs6hgnT2iNiU2hYqGvgLqu9TnphQzwoVrPO0sqvnhQrezcWuHoXKNQWbEe6IdvWwrcAaNN7F1qqeFSqYt3Gb+jonVFBHCBb1rFDBnXu8VMNDBXlY80LtECrYE6ZJtWl9mmsRJHpKDTv1rzbLs6q7UGFaBIu2qh0b9ApTU4dZfzjokXqmGXk+3Vc/QkUFj+6pTYPmQonw0d/3xke5nKBX/vnicW981HGueYXfXGTEzZy9KFIx17zGD0VmdsC6f98WUmwHbW7iWko9d5lD/rfN1+jzFtELrHRTZQwTLdTvV7qu2pzFiGSelc0C6BMmOmZF++t3AurPps7w1CZUzwugzVKfuUBSq3iRV0a+NwiPY4VAFpDNAfsWglEnjH3Enkvw7oWieiG0UZenLGGeS2XFGfaSK+yrE9W9rcuT5zqXbVst+amMqqzvre9qoO8Sw7/vUfmvmr6kQmhCE5rQhCY0oQlNaEITmtCEJjShCU1oQhOa0IQmNKEJTWhCE/p/Qv8D6nTca9dnsUIAAAAASUVORK5CYII=">
+<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAMAAAAKE/YAAAAAYFBMVEX31IPzzoDyy33wy3/wy37wy33vy37vyn7vyX3uyX3nwnresl/ZrlnZrljZrlfQsG/UqVjXe1DKQzBJREBIQ0DWPSzWOyvWOSqDKysWGS0RFisRFSsQFSsPFSsMEioECyeOEwNoAAAEFklEQVR42u3cjXKjIBAHcKhwoCZR83laje//lodpZxoVk8XKinO7D9D5DYP7h02V1RssRmhCE5rQhCY0oQlNaEITmtCEJjShCU1oQhOa0IQmNKEJTWhCE5rQhA4XXTlWEOi7Y1Wf66Or0rHuq690dS9zx/rbVgGg051Tpae2XB+927uVd7UP9C4/+90hPtCHNC/v1cbQ+9yz2gvaqIvWY8r4QRu1z8bnCe23hXhDP9ROZ5bP5dG7/cGt9qbxNS5nlgbshqKNYudYpoU4VdW2TbUg+nBIk0Q7Vazjj8SpsvxUw55eEPqwSyIeOdcf7lSMsQwWpRD0IdVcSOFeyqniOGb8BFGDTnlxNIc8o2LBIGoIOsEyGzVPAAcACJorgVYxA4QSAJ35QKuuw1j+rmJZ3SyATjygdWR6BeN6jP4A7I910JLrtCjyhI2bUgx4FFdBS5ZfbqYuRTR6xkNFa1YYsKnb7agjtQm0ZrkhX7u63Aout4DWLP0Sf6nTwdMYJFrz9HK7/KALFj5ac/1ktuyPANEy0scn8ybQSpjG8WTexPaQvG/uHsTQ0ZqNzMdu+UNGPxp033xJhuePwNCmQd+u78yBofsN+ss83NChoTVP+ubr9WYxB4U2oXIcbujcYg4JPQwVW4cODT0KlUlzQGhLqBRMqqDRtlBRE3OJUNCWUDlqrkXIaFiooKGnhhfvQ2XS7B09ObyYEypI6BfDixmhgoP+GV7w6QGljBQwVFDQsje8kA6hwqVYCa358/CCCQUPFaFWQqvo6VI9KXEJFQR013sv79bPKVRQ0MVgEjBWu4UKPtqmdgwVFHT+5glzDRWUBzHpg4ZqHTmGCk7LGzSGvloJ7hgqGOix6lmtbA2aS7Eyurv1Ta+1Zs6hgnT2iNiU2hYqGvgLqu9TnphQzwoVrPO0sqvnhQrezcWuHoXKNQWbEe6IdvWwrcAaNN7F1qqeFSqYt3Gb+jonVFBHCBb1rFDBnXu8VMNDBXlY80LtECrYE6ZJtWl9mmsRJHpKDTv1rzbLs6q7UGFaBIu2qh0b9ApTU4dZfzjokXqmGXk+3Vc/QkUFj+6pTYPmQonw0d/3xke5nKBX/vnicW981HGueYXfXGTEzZy9KFIx17zGD0VmdsC6f98WUmwHbW7iWko9d5lD/rfN1+jzFtELrHRTZQwTLdTvV7qu2pzFiGSelc0C6BMmOmZF++t3AurPps7w1CZUzwugzVKfuUBSq3iRV0a+NwiPY4VAFpDNAfsWglEnjH3Enkvw7oWieiG0UZenLGGeS2XFGfaSK+yrE9W9rcuT5zqXbVst+amMqqzvre9qoO8Sw7/vUfmvmr6kQmhCE5rQhCY0oQlNaEITmtCEJjShCU1oQhOa0IQmNKEJTWhCE/p/Qv8D6nTca9dnsUIAAAAASUVORK5CYII=">
+<link rel="manifest" href="data:application/manifest+json,%7B%22name%22:%22AuditFeed%22,%22short_name%22:%22AuditFeed%22,%22display%22:%22standalone%22,%22orientation%22:%22portrait%22,%22background_color%22:%22%2310152B%22,%22theme_color%22:%22%2310152B%22,%22icons%22:%5B%7B%22src%22:%22data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAMAAAAKE/YAAAAAYFBMVEX31IPzzoDyy33wy3/wy37wy33vy37vyn7vyX3uyX3nwnresl/ZrlnZrljZrlfQsG/UqVjXe1DKQzBJREBIQ0DWPSzWOyvWOSqDKysWGS0RFisRFSsQFSsPFSsMEioECyeOEwNoAAAEFklEQVR42u3cjXKjIBAHcKhwoCZR83laje//lodpZxoVk8XKinO7D9D5DYP7h02V1RssRmhCE5rQhCY0oQlNaEITmtCEJjShCU1oQhOa0IQmNKEJTWhCE5rQhA4XXTlWEOi7Y1Wf66Or0rHuq690dS9zx/rbVgGg051Tpae2XB+927uVd7UP9C4/+90hPtCHNC/v1cbQ+9yz2gvaqIvWY8r4QRu1z8bnCe23hXhDP9ROZ5bP5dG7/cGt9qbxNS5nlgbshqKNYudYpoU4VdW2TbUg+nBIk0Q7Vazjj8SpsvxUw55eEPqwSyIeOdcf7lSMsQwWpRD0IdVcSOFeyqniOGb8BFGDTnlxNIc8o2LBIGoIOsEyGzVPAAcACJorgVYxA4QSAJ35QKuuw1j+rmJZ3SyATjygdWR6BeN6jP4A7I910JLrtCjyhI2bUgx4FFdBS5ZfbqYuRTR6xkNFa1YYsKnb7agjtQm0ZrkhX7u63Aout4DWLP0Sf6nTwdMYJFrz9HK7/KALFj5ac/1ktuyPANEy0scn8ybQSpjG8WTexPaQvG/uHsTQ0ZqNzMdu+UNGPxp033xJhuePwNCmQd+u78yBofsN+ss83NChoTVP+ubr9WYxB4U2oXIcbujcYg4JPQwVW4cODT0KlUlzQGhLqBRMqqDRtlBRE3OJUNCWUDlqrkXIaFiooKGnhhfvQ2XS7B09ObyYEypI6BfDixmhgoP+GV7w6QGljBQwVFDQsje8kA6hwqVYCa358/CCCQUPFaFWQqvo6VI9KXEJFQR013sv79bPKVRQ0MVgEjBWu4UKPtqmdgwVFHT+5glzDRWUBzHpg4ZqHTmGCk7LGzSGvloJ7hgqGOix6lmtbA2aS7Eyurv1Ta+1Zs6hgnT2iNiU2hYqGvgLqu9TnphQzwoVrPO0sqvnhQrezcWuHoXKNQWbEe6IdvWwrcAaNN7F1qqeFSqYt3Gb+jonVFBHCBb1rFDBnXu8VMNDBXlY80LtECrYE6ZJtWl9mmsRJHpKDTv1rzbLs6q7UGFaBIu2qh0b9ApTU4dZfzjokXqmGXk+3Vc/QkUFj+6pTYPmQonw0d/3xke5nKBX/vnicW981HGueYXfXGTEzZy9KFIx17zGD0VmdsC6f98WUmwHbW7iWko9d5lD/rfN1+jzFtELrHRTZQwTLdTvV7qu2pzFiGSelc0C6BMmOmZF++t3AurPps7w1CZUzwugzVKfuUBSq3iRV0a+NwiPY4VAFpDNAfsWglEnjH3Enkvw7oWieiG0UZenLGGeS2XFGfaSK+yrE9W9rcuT5zqXbVst+amMqqzvre9qoO8Sw7/vUfmvmr6kQmhCE5rQhCY0oQlNaEITmtCEJjShCU1oQhOa0IQmNKEJTWhCE/p/Qv8D6nTca9dnsUIAAAAASUVORK5CYII=%22,%22sizes%22:%22180x180%22,%22type%22:%22image/png%22%7D,%7B%22src%22:%22data:image/png;base64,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%22,%22sizes%22:%22512x512%22,%22type%22:%22image/png%22,%22purpose%22:%22any%22%7D%5D%7D">
+<style>
+/* Carbon-paper blue, manila folders, red-pencil exceptions. */
+:root{
+  --carbon:#10152B; --sheet:#1C2344; --raised:#27305A; --rule:#3A4578;
+  --paper:#ECEDF5; --graphite:#A9B1D4; --manila:#F0CB7E; --ink:#1A1A2B;
+  --red:#FF7D6E; --green:#7AD6A6;
+  --accent:var(--manila);
+  --type:"American Typewriter","Courier Prime",Rockwell,"Roboto Slab",Georgia,serif;
+  --sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --top:env(safe-area-inset-top,0px); --bot:env(safe-area-inset-bottom,0px);
+  --pad:16px;
+}
+:root[data-phase="final"]{--accent:var(--red)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%;background:var(--carbon);color:var(--paper);overscroll-behavior:none}
+body{font:16px/1.45 var(--sans);-webkit-text-size-adjust:100%;overflow:hidden}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+h1,h2,h3,p{margin:0}
+:focus-visible{outline:3px solid var(--manila);outline-offset:2px}
+
+#app{position:fixed;inset:0;display:flex;flex-direction:column;max-width:560px;margin:0 auto;
+  padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
+
+/* header */
+header{flex:none;padding:calc(var(--top) + 8px) var(--pad) 10px;display:grid;gap:10px}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.switch{display:flex;background:var(--sheet);border-radius:10px;padding:3px}
+.switch button{border:0;background:none;min-height:38px;min-width:56px;padding:0 13px;border-radius:8px;color:var(--graphite);font-weight:600}
+.switch button[aria-pressed="true"]{background:var(--manila);color:var(--ink)}
+.badge{border:1.5px solid var(--accent);color:var(--accent);background:none;border-radius:8px;min-height:44px;padding:0 12px;font-weight:600;font-size:15px;white-space:nowrap;font-variant-numeric:tabular-nums}
+:root[data-phase="crunch"] .badge,:root[data-phase="final"] .badge{background:var(--accent);color:var(--ink)}
+.hud{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--graphite);font-variant-numeric:tabular-nums}
+.hud .lvl{color:var(--paper);font-weight:600;white-space:nowrap}
+.xp{flex:1;height:6px;border-radius:3px;background:var(--raised);overflow:hidden;min-width:40px}
+.xp i{display:block;height:100%;width:0;background:var(--manila);border-radius:3px;transition:width .35s}
+.streak{display:flex;align-items:center;gap:4px;white-space:nowrap}
+.streak svg{width:15px;height:15px}
+.streak.hot{color:var(--manila);font-weight:700}
+
+.notice{flex:none;display:flex;gap:10px;align-items:flex-start;margin:0 var(--pad) 10px;padding:10px 4px 10px 12px;background:var(--raised);border-radius:8px;font-size:14px;line-height:1.4}
+.notice p{flex:1;padding:2px 0}
+.notice button,.modebar button{border:0;background:none;color:var(--manila);font-weight:600;min-height:44px;margin:-8px 0;padding:0 10px;flex:none}
+.modebar{flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 var(--pad) 8px;font-size:14px;color:var(--accent);font-weight:600;min-height:28px}
+.modebar button{margin-right:-10px}
+
+main{flex:1;min-height:0;position:relative}
+.view{position:absolute;inset:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain}
+
+/* feed */
+#feedView{display:flex;flex-direction:column;overflow:hidden}
+#feed{flex:1;min-height:0;overflow-y:auto;scroll-snap-type:y proximity;overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none;position:relative}
+#feed::-webkit-scrollbar{display:none}
+.item{min-height:calc(100% - 26px);scroll-snap-align:start;display:flex;flex-direction:column;padding:0 10px 14px}
+.folderTop{display:flex;align-items:flex-end;justify-content:space-between;gap:8px}
+.tab{background:var(--manila);color:var(--ink);font-family:var(--type);font-weight:700;font-size:15px;line-height:1.25;padding:8px 24px 7px 14px;border-radius:10px 0 0 0;clip-path:polygon(0 0,calc(100% - 16px) 0,100% 100%,0 100%);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mark{flex:none;border:0;background:none;width:48px;height:44px;display:grid;place-items:center;color:var(--graphite)}
+.mark svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+.mark[aria-pressed="true"]{color:var(--manila)}
+.mark[aria-pressed="true"] svg{fill:currentColor}
+.sheet{flex:1;background:var(--sheet);border-top:3px solid var(--manila);border-radius:0 0 14px 14px;padding:14px 14px 18px;display:flex;flex-direction:column;gap:14px}
+.again{color:var(--manila);font-size:14px;font-weight:600}
+
+.scene{overflow-wrap:anywhere}
+.scene .hd{font-weight:700;padding-bottom:9px;margin-bottom:10px;border-bottom:1px solid var(--rule)}
+.slack .msg{display:grid;grid-template-columns:34px 1fr;gap:2px 10px;margin-top:10px}
+.av{width:34px;height:34px;border-radius:7px;display:grid;place-items:center;font-weight:700;font-size:14px;color:var(--ink);grid-row:span 2}
+.slack .who{font-weight:700;font-size:15px;line-height:1.2}
+.slack .txt{line-height:1.4}
+.post .by{display:flex;align-items:center;gap:9px;color:var(--graphite);font-size:14px;margin-bottom:9px}
+.post .av{border-radius:50%;width:28px;height:28px;font-size:12px}
+.post h2{font-size:20px;line-height:1.28;font-weight:700;margin-bottom:8px;text-wrap:pretty}
+.scene p+p{margin-top:9px}
+.email dl{margin:0 0 10px;padding-bottom:10px;border-bottom:1px solid var(--rule);display:grid;grid-template-columns:auto 1fr;gap:3px 10px;font-size:15px}
+.email dt{color:var(--graphite)} .email dd{margin:0} .email dd.subj{font-weight:700}
+.vm .hd{display:flex;align-items:center;gap:12px}
+.vm .hd small{display:block;color:var(--graphite);font-weight:400;font-size:14px}
+.play{flex:none;width:46px;height:46px;border-radius:50%;border:0;background:var(--manila);color:var(--ink);display:grid;place-items:center}
+.play svg{width:20px;height:20px;fill:currentColor}
+.sms .bub{background:var(--raised);border-radius:17px 17px 17px 5px;padding:8px 13px;width:fit-content;max-width:86%;margin-top:7px}
+.sms .bub.me{background:#4B5FC4;margin-left:auto;border-radius:17px 17px 5px 17px}
+.sms .who{font-size:13px;color:var(--graphite);margin-top:10px}
+
+.ask{font-weight:700;font-size:17px;line-height:1.35;text-wrap:pretty}
+.choices{display:grid;gap:8px}
+.choice{display:flex;align-items:center;gap:10px;text-align:left;width:100%;min-height:48px;padding:10px 13px;background:var(--raised);border:1.5px solid var(--rule);border-radius:9px;line-height:1.35;color:var(--paper);opacity:1}
+.choice:active:not(:disabled){border-color:var(--manila)}
+.choice span{flex:1}
+.choice b{font-weight:700;flex:none;font-size:14px}
+.choice:disabled{cursor:default;color:var(--graphite);background:none}
+.choice.right:disabled{border-color:var(--green);color:var(--paper);background:rgba(122,214,166,.13)}
+.choice.right b{color:var(--green)}
+.choice.wrong:disabled{border-color:var(--red);color:var(--paper);background:rgba(255,125,110,.12)}
+.choice.wrong b{color:var(--red)}
+
+.result{display:grid;gap:13px;padding-top:4px}
+.stampRow{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.stamp{font-family:var(--type);font-weight:700;font-size:21px;line-height:1.1;padding:8px 13px 7px;border:3px solid currentColor;border-radius:5px;transform:rotate(-3deg);transform-origin:left center;animation:stamp .2s ease-out}
+.ok .stamp{color:var(--green)} .bad .stamp{color:var(--red)}
+@keyframes stamp{from{transform:rotate(-3deg) scale(1.35);opacity:0}}
+.gain{color:var(--graphite);font-size:15px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.result h3{font-size:14px;font-weight:600;color:var(--graphite);margin-bottom:2px}
+.ruleBox{background:var(--manila);color:var(--ink);border-radius:7px;padding:11px 13px}
+.ruleBox h3{color:#5B4715}
+.ruleBox p{font-weight:600;line-height:1.38}
+.after{display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--graphite);font-size:14px}
+.link{border:0;background:none;color:var(--graphite);text-decoration:underline;text-underline-offset:3px;min-height:44px;padding:0 4px;font-size:14px;flex:none}
+.end{justify-content:center;gap:12px;padding:0 24px 40px}
+.end h2{font-family:var(--type);font-size:26px;line-height:1.15}
+.end p{color:var(--graphite)}
+
+/* shared controls */
+.btn{border:0;border-radius:9px;min-height:50px;padding:12px 16px;font-weight:700;width:100%;background:var(--raised);color:var(--paper);line-height:1.25}
+.btn.pri{background:var(--manila);color:var(--ink)}
+.btn.danger{background:none;border:1.5px solid var(--red);color:var(--red)}
+.btn:disabled{opacity:.5;cursor:default}
+.stack{display:grid;gap:10px}
+
+/* coach + import */
+.page{padding:4px var(--pad) 28px;display:grid;gap:26px}
+.page h2{font-family:var(--type);font-size:20px;line-height:1.2;margin-bottom:10px}
+.muted{color:var(--graphite);font-size:15px}
+.next{background:var(--manila);color:var(--ink);border-radius:0 12px 12px 12px;padding:16px;margin-top:26px;position:relative}
+.next::before{content:"What to study next";position:absolute;left:0;top:-26px;height:27px;padding:5px 26px 0 14px;background:var(--manila);font:700 14px/1.3 var(--sans);border-radius:9px 0 0 0;clip-path:polygon(0 0,calc(100% - 15px) 0,100% 100%,0 100%)}
+.next h1{font-family:var(--type);font-size:26px;line-height:1.14;text-wrap:balance;overflow-wrap:anywhere}
+.next p{margin:7px 0 14px;color:#4A3B16}
+.next .btn{background:var(--ink);color:var(--manila)}
+.phase{font-weight:700;color:var(--accent);font-size:17px}
+.dates{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.dates label{font-size:14px;color:var(--graphite);display:grid;gap:5px;min-width:0}
+.dates input{-webkit-appearance:none;appearance:none;width:100%;min-width:0;min-height:48px;background:var(--sheet);border:1.5px solid var(--rule);border-radius:9px;padding:0 10px;font-size:16px;color:var(--paper);text-align:left}
+.dates input::-webkit-date-and-time-value{text-align:left}
+.mods{display:grid;gap:6px}
+.mod{background:var(--sheet);border-radius:10px}
+.mod summary{list-style:none;cursor:pointer;padding:12px 14px 13px;display:grid;gap:8px}
+.mod summary::-webkit-details-marker{display:none}
+.mrow{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.mrow strong{font-weight:700} .mrow em{font-style:normal;color:var(--graphite);font-size:14px}
+.pct{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.low{color:var(--red)} .good{color:var(--green)} .none{color:var(--graphite);font-weight:400;font-size:15px}
+.track{height:10px;border-radius:5px;background:var(--raised);position:relative}
+.track i{display:block;height:100%;border-radius:5px;background:var(--green)}
+.track.lowbar i{background:var(--red)}
+.track::after{content:"";position:absolute;left:70%;top:-3px;bottom:-3px;width:2px;background:var(--paper);opacity:.75}
+.topic{display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid var(--rule);margin:0 14px;padding:8px 0}
+.topic div{min-width:0} .topic small{display:block;color:var(--graphite);font-size:14px}
+.topic button{flex:none;border:1.5px solid var(--rule);background:none;border-radius:8px;min-height:44px;padding:0 14px;font-weight:600;color:var(--manila)}
+.facts{display:grid;gap:0}
+.facts div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--rule)}
+.facts dd{margin:0;font-weight:700;font-variant-numeric:tabular-nums} dl.facts{margin:0}
+textarea{width:100%;min-height:170px;background:var(--sheet);border:1.5px solid var(--rule);border-radius:9px;padding:12px;font:16px/1.4 ui-monospace,Menlo,Consolas,monospace;resize:vertical;display:block}
+textarea::placeholder{color:var(--graphite);opacity:.9}
+.out{border-left:4px solid var(--green);padding:4px 0 4px 12px;font-size:15px}
+.out.err{border-color:var(--red)} .out li{margin-top:4px} .out ul{margin:6px 0 0;padding-left:18px}
+.fmt summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;color:var(--manila)}
+.fmt pre{margin:0;background:var(--sheet);padding:12px;border-radius:9px;overflow-x:auto;font:13px/1.45 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+
+nav{flex:none;display:flex;background:var(--carbon);border-top:1px solid var(--rule);padding-bottom:max(calc(var(--bot) - 8px),4px)}
+nav button{flex:1;border:0;background:none;color:var(--graphite);min-height:52px;font-size:12px;font-weight:600;display:grid;justify-items:center;align-content:center;gap:3px}
+nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+nav button[aria-current="page"]{color:var(--manila)}
+
+#toast{position:fixed;left:50%;bottom:calc(var(--bot) + 72px);transform:translateX(-50%);background:var(--paper);color:var(--ink);border-radius:9px;padding:6px 8px 6px 14px;font-size:15px;font-weight:600;display:flex;gap:6px;align-items:center;min-height:44px;width:max-content;max-width:calc(100vw - 32px);z-index:5}
+#toast button{border:0;background:none;color:#3546A3;font-weight:700;min-height:40px;padding:0 8px}
+dialog{border:0;border-radius:14px;background:var(--sheet);color:var(--paper);padding:20px;width:min(92vw,400px)}
+dialog::backdrop{background:rgba(6,8,20,.72)}
+dialog h2{font-family:var(--type);font-size:21px;margin-bottom:8px} dialog p{color:var(--graphite);margin-bottom:16px}
+dialog textarea{background:var(--carbon);margin-bottom:12px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <div class="bar">
+      <div class="switch" role="group" aria-label="Exam">
+        <button data-exam="FAR">FAR</button><button data-exam="AUD">AUD</button><button data-exam="Mix">Mix</button>
+      </div>
+      <button class="badge" id="badge"></button>
+    </div>
+    <div class="hud">
+      <span class="lvl" id="lvl"></span>
+      <span class="xp" id="xpTrack" role="progressbar" aria-label="XP to next level" aria-valuemin="0"><i id="xpFill"></i></span>
+      <span id="xpText"></span>
+      <span class="streak" id="streak"></span>
+    </div>
+  </header>
+  <div class="notice" id="notice" hidden><p></p><button>Got it</button></div>
+  <main>
+    <section class="view" id="feedView" aria-label="Feed">
+      <div class="modebar" id="modebar" hidden></div>
+      <div id="feed"></div>
+    </section>
+    <section class="view" id="coachView" aria-label="Study Coach" hidden></section>
+    <section class="view" id="importView" aria-label="Import" hidden></section>
+  </main>
+  <nav aria-label="Main">
+    <button data-tab="feed"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7V5h6l2 2h8v12H4z"/><path d="M8 13l3 3 5-6"/></svg>Feed</button>
+    <button data-tab="coach"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V11M10 20V4M16 20v-7M21 20H3"/></svg>Study Coach</button>
+    <button data-tab="import"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M4 20h16"/></svg>Import</button>
+  </nav>
+</div>
+<div id="toast" role="status" hidden></div>
+<dialog id="dlg"></dialog>
+
+<script>
+"use strict";
+/* ───────────── Reference data ───────────── */
+// AICPA Blueprint score weights (low, high). Same ranges in the 2026 and 2027 Blueprints.
+const AREAS = {
+  FAR:{I:["Financial reporting",30,40],II:["Select balance sheet accounts",30,40],III:["Select transactions",25,35]},
+  AUD:{I:["Ethics and general principles",15,25],II:["Assessing risk and planning",25,35],III:["Further procedures and evidence",30,40],IV:["Conclusions and reporting",10,20]}
+};
+const MODULE_NAMES = {
+  F1:"Financial statements and equity",F2:"Revenue, changes, disclosures",F3:"Cash, receivables, inventory, PP&E",
+  F4:"Liabilities, bonds, leases",F5:"Investments, cash flows, taxes",F6:"Not-for-profit and government",
+  A1:"Audit reports",A2:"Acceptance, planning, audit risk",A3:"Risk response and evidence",
+  A4:"Transaction cycles and wrap-up",A5:"Integrated audits and attestation",A6:"SSARS, ethics, independence"
+};
+const DEFAULT_DATES = {FAR:"2027-01-22",AUD:"2027-06-25"};
+const WEAK_BELOW = 70, CLEAR_RUN = 3, CRUNCH_DAYS = 14, FINAL_DAYS = 5;
+const BOX_DAYS = [0,1,3,7,14,30];
+const LEVELS = [[0,"Intern"],[100,"Staff 1"],[250,"Staff 2"],[500,"Senior"],[900,"Manager"],[1500,"Senior manager"],[2500,"Partner"]];
+
+const STARTERS = [
+{exam:"FAR",module:"F4",topic:"Contingencies",area:"III",format:"aita",from:"throwaway_accrual",
+ title:"AITA for telling my CFO that “somewhere between $2M and $6M” is not the same as “we can’t estimate it”?",
+ scenario:"I (29F, senior accountant) got the lawyer’s letter on our exploding blender lawsuit. Loss is probable. The range is $2M to $6M, and no number in there looks better than any other.\nMy CFO (54M) says no single number means no accrual, just a footnote. He has also stopped saying good morning to me. US GAAP, if that matters.",
+ question:"What gets booked?",
+ choices:["Nothing, footnote only","$2 million, and disclose exposure up to $6 million","$4 million, the midpoint","$6 million, to be conservative"],answer:1,
+ verdict:"NTA. A probable loss with a range still gets accrued. With no best estimate in the range, US GAAP takes the low end: $2M, plus disclosure of the other $4M of exposure.",
+ trap:"The midpoint feels fair, but that’s the IFRS approach. And a range counts as reasonably estimable, so “footnote only” fails too.",
+ rule:"Probable loss with a range: accrue the best estimate, or the minimum if no amount in the range is better."},
+{exam:"AUD",module:"A6",topic:"Independence",area:"I",format:"slack",title:"#audit-team-hartwell",
+ scenario:[{from:"Tyler (senior)",text:"random q, does it matter that my wife owns Hartwell stock"},{from:"Monique (manager)",text:"Tyler. Hartwell is the client. We are sitting in their conference room."},{from:"Tyler (senior)",text:"it’s like $200 worth. she bought it because the logo is cute"},{from:"Josh (staff)",text:"so that’s immaterial right?? we literally did materiality yesterday"}],
+ question:"Tyler is on the engagement team. Under the AICPA Code, what does her stock do to independence?",
+ choices:["Nothing, because $200 is immaterial","Nothing, because the shares are hers and not his","Impairs it, because any direct financial interest counts","Impairs it only if she owns more than 5%"],answer:2,
+ verdict:"Impaired. Tyler is a covered member, and shares held by his spouse are treated as his own.",
+ trap:"Materiality can rescue an indirect interest, never a direct one. A spouse is immediate family, so “it’s hers” doesn’t help either.",
+ rule:"Direct financial interest: zero tolerance. Indirect interest: a problem only when it’s material."},
+{exam:"FAR",module:"F3",topic:"Inventory",area:"II",format:"voicemail",from:"Big Mike, warehouse",title:"December 31, 6:42 PM",
+ scenario:"Hey, it’s Mike from the warehouse. So the count’s done, there’s three hundred grand of stuff in the building. Now, two things are out on trucks. The forty thousand in parts we bought left the supplier on the twenty-ninth, FOB shipping point, gets here January third. And the order we sold to Lopez Hardware, that stuff cost us twenty-five thousand, left here yesterday, FOB destination, shows up January second. So I’m putting three hundred even, yeah? Okay. Happy New Year. The forklift is fine, by the way. Don’t ask.",
+ question:"What’s inventory at December 31?",
+ choices:["$300,000","$325,000","$340,000","$365,000"],answer:3,
+ verdict:"$365,000. Both trucks are yours. The parts became yours when the supplier shipped them, and the Lopez order stays yours until it arrives.",
+ trap:"Counting only what’s in the building. Every wrong answer here forgets one truck or both.",
+ rule:"FOB names the spot where ownership changes hands: shipping point puts goods in transit on the buyer’s books, destination keeps them on the seller’s."},
+{exam:"AUD",module:"A1",topic:"Modified opinions",area:"IV",format:"email",from:"Candace Holt, CFO, Meridian Foods",title:"Re: Re: Re: the subsidiary thing",
+ scenario:"Team,\nWe’ve decided not to consolidate Meridian Frozen. Yes, we own 100% of it. Yes, it lost $40 million and touches nearly every line of the statements. But we’re being VERY transparent. There’s a whole footnote.\nPlease issue the usual clean opinion or, if you must, one of those “except for” ones. The board meets Thursday and I’ve already ordered the cake.\nWarmly,\nCandace",
+ question:"You have all the evidence you need, and she won’t budge. Which opinion do you issue?",
+ choices:["Unmodified, with an emphasis-of-matter paragraph","Qualified","Adverse","Disclaimer of opinion"],answer:2,
+ verdict:"Adverse. This is a GAAP departure that’s both material and pervasive, so “except for” isn’t strong enough.",
+ trap:"A disclaimer is for when you couldn’t get the evidence. Here you have it, and it says the statements are wrong. Disclosing bad accounting in a footnote doesn’t fix it.",
+ rule:"GAAP problem: qualified, then adverse if pervasive. Evidence problem: qualified, then disclaimer if pervasive."},
+{exam:"FAR",module:"F5",topic:"Statement of cash flows",area:"I",format:"email",from:"Brad Vance, CFO",title:"quick favor (delete after reading)",
+ scenario:"Hey champ,\nThe lender is staring at operating cash flow, so let’s get creative. We paid $80K of interest on the term loan and $50K of dividends this year. That’s all basically loan and owner stuff, so put the whole $130K in financing.\nWe also paid back $200K of principal. Do whatever with that.\nNeed it by 5. No need to loop in audit.\nBrad\nSent from my boat",
+ question:"What is the correct financing cash outflow?",
+ choices:["$130,000","$200,000","$250,000","$330,000"],answer:2,
+ verdict:"$250,000: the $50K of dividends plus the $200K of principal. The $80K of interest is an operating outflow, so Brad’s favorite number gets worse.",
+ trap:"Interest paid feels like it belongs with the loan. It follows net income instead, which puts it in operating.",
+ rule:"Interest paid, interest received, and dividends received are operating; only dividends paid are financing."},
+{exam:"AUD",module:"A3",topic:"Confirmations",area:"III",format:"aita",from:"first_year_no_sleep",
+ title:"AITA for not letting the client “just drop our confirmations in the mail” for us?",
+ scenario:"First-year staff (23M). I had 40 accounts receivable confirmations ready to go. The client’s AR manager offered to mail them herself “to save me a trip,” with the replies going to her inbox so she could “organize them.” She had already bought stamps.\nI said no. Now nobody will tell me where the good coffee is.",
+ question:"Why was saying no the right call?",
+ choices:["The auditor has to control the requests and the replies","The client can’t know which customers are being confirmed","Confirmations have to be sent electronically","AR confirmations mainly test completeness, not existence"],answer:0,
+ verdict:"NTA. If the client handles the mailing or the replies, they can be intercepted or altered, and the evidence isn’t reliable anymore.",
+ trap:"The client can know who’s being confirmed and even prepare the letters. What it can’t have is control over sending and receiving. Also, AR confirmations are strong on existence and weak on completeness.",
+ rule:"The client can sign it, the auditor sends it, and the reply comes straight back to the auditor."},
+{exam:"FAR",module:"F2",topic:"Revenue recognition",area:"III",format:"slack",title:"#close-week",
+ scenario:[{from:"Dana (VP Sales)",text:"Booked 500 espresso machines to BeanThere Cafés!! $400K. Q4 is SAVED 🎉"},{from:"Priya (accounting)",text:"They’re in our warehouse. I can see them. I’m leaning on one."},{from:"Dana (VP Sales)",text:"BeanThere has no room til Feb so THEY asked us to hold them. Signed request, their name’s on the pallets, ready to ship today"},{from:"Priya (accounting)",text:"And if someone else wants espresso machines tomorrow?"},{from:"Dana (VP Sales)",text:"oh we’d totally grab from that pile lol. machines are machines"}],
+ question:"It’s December 31. How much revenue gets recognized this year?",
+ choices:["$400,000, because the customer asked for the hold in writing","$400,000, because the goods are tagged and ready to ship","$0, because the seller can still redirect the machines","$0, because revenue always waits for physical delivery"],answer:2,
+ verdict:"None yet. Dana can hand that pile to anyone, so control hasn’t passed to BeanThere.",
+ trap:"Bill-and-hold isn’t an automatic no. Three of the four conditions are met here, and that’s the bait. All four have to hold.",
+ rule:"Bill-and-hold revenue needs RIDE: a real Reason, goods Identified as the customer’s, Deliverable now, and Exclusive to that customer."},
+{exam:"AUD",module:"A2",topic:"Audit risk model",area:"II",format:"voicemail",from:"Renee, audit manager",title:"Tuesday, 9:58 PM",
+ scenario:"Hey, it’s Renee. Sorry, I know it’s ten at night. So, fun discovery. The controller creates journal entries, approves them, and posts them. All three. By himself. He calls it the trifecta. We can’t rely on that control, so I’m moving control risk up to high. Inherent risk stays put, and so does our overall audit risk. Figure out what that does to detection risk and our testing before the morning. Love you, bye. Oh. That was, I didn’t mean, okay, bye.",
+ question:"What happens to acceptable detection risk and substantive testing?",
+ choices:["Detection risk goes down, so do more testing","Detection risk goes up, so do more testing","Detection risk goes down, so do less testing","Detection risk goes up, so do less testing"],answer:0,
+ verdict:"Detection risk has to come down to hold audit risk steady, and that takes more or stronger substantive work.",
+ trap:"It feels like all the risks should rise together. Detection risk is the one the auditor sets, and it moves opposite to inherent and control risk.",
+ rule:"AR = IR × CR × DR: when the client’s risk goes up, detection risk comes down and testing goes up."}
+];
+
+const FORMAT_SPEC = `Return only a JSON array in one code block, no commentary. Each card:
+{
+  "exam": "FAR" or "AUD",
+  "module": "F1" to "F6" or "A1" to "A6" (Becker unit),
+  "topic": "short topic name, reused exactly across cards on the same topic",
+  "area": "I", "II", "III" or "IV" (AICPA Blueprint area),
+  "format": "slack", "aita", "email", "voicemail" or "text",
+  "title": "channel name, post title, email subject, or date and time of the call",
+  "from": "username, sender or caller (leave out for slack and text)",
+  "scenario": "the story as a string", or for slack and text [{"from":"Name (role)","text":"message"}],
+  "question": "one clear question",
+  "choices": ["four", "options", "without", "letters"],
+  "answer": "the exact text of the correct choice",
+  "verdict": "1 or 2 sentences: the right answer and why",
+  "trap": "why the tempting wrong answer is tempting, and what kills it",
+  "rule": "one-sentence rule or mnemonic"
+}`;
+const STYLE_SPEC = `Make each one a messy, funny, real-life workplace scenario (Slack threads, AITA posts, shady CFO emails, voicemails) that hides a real exam-style fact pattern. Mix the formats. Every number and rule must come from my PDF. Use straight quotes for JSON and escape any quotes inside text. Never refer to choices by letter, because the app shuffles them.`;
+
+/* ───────────── State ───────────── */
+const KEY = "auditfeed.v1";
+let storageOK = true;
+const norm = s => String(s ?? "").toLowerCase().replace(/[^a-z0-9$%.]+/g," ").trim();
+function hash(s){let a=5381,b=52711;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);a=(a*33^c)>>>0;b=(b*31+c)>>>0}return a.toString(36)+b.toString(36)}
+const sceneText = c => Array.isArray(c.scenario) ? c.scenario.map(m=>m.text).join(" ") : c.scenario;
+const cardId = c => "c"+hash(norm(c.exam+" "+c.question+" "+(c.title||"")+" "+sceneText(c)));
+const freshProgress = () => ({stats:{},mastery:{},runs:{},retries:[],seq:0,bookmarks:[],xp:0,streak:0,best:0,day:{last:"",count:0}});
+const freshState = () => ({v:1,exam:"FAR",dates:{...DEFAULT_DATES},cards:STARTERS.map(c=>({...c,id:cardId(c),starter:true})),seenNotice:false,...freshProgress()});
+function loadState(){
+  let raw=null;
+  try{raw=localStorage.getItem(KEY)}catch(e){storageOK=false;return freshState()}
+  if(!raw) return freshState();
+  try{const s=JSON.parse(raw);if(!s||!Array.isArray(s.cards))throw 0;return {...freshState(),...s}}
+  catch(e){try{localStorage.setItem(KEY+".damaged",raw)}catch(_){}return freshState()}
+}
+let S = loadState();
+function save(){
+  try{localStorage.setItem(KEY,JSON.stringify(S));storageOK=true}
+  catch(e){if(storageOK){storageOK=false;showNotice()}}
+}
+
+/* ───────────── Dates and pacing ───────────── */
+const dayStr = (d=new Date()) => d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const parseDay = s => {const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(s||"");return m?new Date(+m[1],m[2]-1,+m[3]):null};
+const shift = (d,n) => new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+const fmtDay = (d,y) => d.toLocaleDateString("en-US",y?{month:"long",day:"numeric",year:"numeric"}:{month:"short",day:"numeric"});
+function daysLeft(exam){const d=parseDay(S.dates[exam]);if(!d)return null;return Math.round((d-parseDay(dayStr()))/864e5)}
+function phaseOf(exam){const d=daysLeft(exam);return d===null?"normal":d<0?"past":d<=FINAL_DAYS?"final":d<=CRUNCH_DAYS?"crunch":"normal"}
+function focusExam(){
+  if(S.exam!=="Mix") return S.exam;
+  const up=["FAR","AUD"].map(e=>[e,daysLeft(e)]).filter(x=>x[1]!==null&&x[1]>=0).sort((a,b)=>a[1]-b[1]);
+  return up.length?up[0][0]:"FAR";
+}
+const plural = (n,w,p) => n+" "+(n===1?w:(p||w+"s"));
+
+/* ───────────── Mastery ───────────── */
+const topicKey = c => c.exam+"|"+c.module+"|"+norm(c.topic);
+const inExam = c => S.exam==="Mix"||c.exam===S.exam;
+function rebuildMastery(){
+  const m={};
+  for(const id in S.stats){const s=S.stats[id];if(!s.attempts)continue;
+    const k=topicKey(s),t=m[k]||(m[k]={exam:s.exam,module:s.module,topic:s.topic,attempts:0,correctCount:0,wrongCount:0,lastAnswered:0});
+    t.attempts+=s.attempts;t.correctCount+=s.correctCount;t.wrongCount+=s.wrongCount;t.lastAnswered=Math.max(t.lastAnswered,s.lastAnswered)}
+  for(const k in m){const t=m[k];t.accuracy=Math.round(100*t.correctCount/t.attempts);
+    // Weak: under 70%, or missed twice. Three right in a row clears the "missed twice" flag.
+    t.weak=t.correctCount/t.attempts<WEAK_BELOW/100||(t.wrongCount>=2&&(S.runs[k]||0)<CLEAR_RUN)}
+  S.mastery=m;
+}
+const isWeak = c => !!(S.mastery[topicKey(c)]||{}).weak;
+const areaMid = c => {const a=(AREAS[c.exam]||{})[c.area];return a?(a[1]+a[2])/2:25};
+function rankedTopics(){
+  return Object.values(S.mastery).filter(inExam).sort((a,b)=>(a.correctCount/a.attempts)-(b.correctCount/b.attempts)||b.wrongCount-a.wrongCount||b.lastAnswered-a.lastAnswered);
+}
+function topicsMissed(){return Object.values(S.mastery).filter(t=>inExam(t)&&t.wrongCount>0).sort((a,b)=>b.wrongCount-a.wrongCount||a.accuracy-b.accuracy)}
+
+/* ───────────── Feed engine ───────────── */
+let feedMode={type:"auto"}, done=new Set(), live=new Set(), lastId=null, lastModule=null, today=dayStr();
+const cardById = id => S.cards.find(c=>c.id===id);
+const missed = c => (S.stats[c.id]||{}).wrongCount>0;
+const saved = c => S.bookmarks.includes(c.id);
+function inScope(c){
+  if(feedMode.type==="drill") return c.exam===feedMode.exam&&c.module===feedMode.module;
+  if(!inExam(c)) return false;
+  if(feedMode.type==="saved") return saved(c);
+  if(feedMode.type==="all") return true;
+  return phaseOf(c.exam)!=="final"||missed(c)||saved(c);
+}
+function pickNext(){
+  const now=Date.now(), pool=[], ready=[], waiting=[];
+  for(const c of S.cards){
+    if(live.has(c.id)||!inScope(c)) continue;
+    const r=S.retries.find(x=>x.id===c.id);
+    if(r&&(r.due<=S.seq||done.has(c.id))){(r.due<=S.seq?ready:waiting).push({c,r});continue}
+    if(done.has(c.id)) continue;
+    const st=S.stats[c.id], weak=isWeak(c), ph=phaseOf(c.exam);
+    let w=1;
+    if(feedMode.type==="drill") w=norm(c.topic)===norm(feedMode.topic)?1000:1;
+    else if(feedMode.type==="auto"){
+      const unseen=!st||!st.attempts, due=st&&st.due<=now;
+      if(ph!=="final"&&!unseen&&!due&&!(ph==="crunch"&&weak)) continue;
+      if(unseen) w*=3;
+      if(ph==="crunch"){if(weak)w*=12;w*=Math.pow(areaMid(c)/25,2)}
+      else if(weak) w*=2;
+      if(ph==="final"&&st) w*=1+st.wrongCount;
+    }
+    if(c.module===lastModule&&feedMode.type!=="drill"&&!weak) w*=.3;
+    pool.push({c,w,weak:weak&&ph==="crunch"&&feedMode.type==="auto"});
+  }
+  ready.sort((a,b)=>a.r.due-b.r.due);
+  const r=ready.find(x=>x.c.id!==lastId);
+  if(r) return {card:r.c,retry:true};
+  if(pool.length){
+    if(feedMode.type==="drill"){const hi=pool.filter(p=>p.w===1000);if(hi.length)return {card:hi[Math.floor(Math.random()*hi.length)].c}}
+    const hot=pool.filter(p=>p.weak);
+    if(hot.length&&hot.length<pool.length&&Math.random()<.75)pool.splice(0,pool.length,...hot); // crunch: weak spots jump the line
+    let t=Math.random()*pool.reduce((s,p)=>s+p.w,0);
+    for(const p of pool){t-=p.w;if(t<=0)return {card:p.c}}
+    return {card:pool[pool.length-1].c};
+  }
+  // Nothing else to show: bring a fresh miss back early rather than ending on it.
+  const early=[...ready,...waiting].filter(x=>x.r.step===1).sort((a,b)=>(a.c.id===lastId)-(b.c.id===lastId)||a.r.due-b.r.due)[0];
+  return early?{card:early.c,retry:true}:null;
+}
+function record(card,ok,pickedText){
+  const now=Date.now(), k=topicKey(card);
+  const s=S.stats[card.id]||(S.stats[card.id]={exam:card.exam,module:card.module,topic:card.topic,attempts:0,correctCount:0,wrongCount:0,lastAnswered:0,box:0,due:0});
+  s.attempts++;s.lastAnswered=now;
+  const i=S.retries.findIndex(r=>r.id===card.id), r=i>=0?S.retries[i]:null;
+  let gain;
+  if(ok){
+    s.correctCount++;S.runs[k]=(S.runs[k]||0)+1;S.streak++;S.best=Math.max(S.best,S.streak);
+    gain=(r?15:10)+Math.min(S.streak-1,10);
+    if(r&&r.step===1){r.step=2;r.due=S.seq+8;s.box=1}
+    else{if(r)S.retries.splice(i,1);s.box=Math.min(s.box+1,BOX_DAYS.length-1)}
+    s.due=+shift(new Date(),BOX_DAYS[s.box]);
+  }else{
+    s.wrongCount++;S.runs[k]=0;S.streak=0;gain=2;s.box=0;s.due=0;s.lastMiss=pickedText;
+    if(r){r.step=1;r.due=S.seq+3}else S.retries.push({id:card.id,step:1,due:S.seq+3});
+  }
+  S.xp+=gain;
+  const d=dayStr();
+  if(S.day.last!==d){S.day.count=S.day.last===dayStr(shift(new Date(),-1))?S.day.count+1:1;S.day.last=d}
+  done.add(card.id);live.delete(card.id);
+  rebuildMastery();save();
+  return gain;
+}
+
+/* ───────────── DOM helpers ───────────── */
+const $ = s => document.querySelector(s);
+function h(tag,props,...kids){
+  const el=document.createElement(tag);
+  for(const k in props||{}){const v=props[k];if(v==null||v===false)continue;
+    if(k==="class")el.className=v;else if(k==="html")el.innerHTML=v;else if(k.startsWith("on"))el.addEventListener(k.slice(2),v);else el.setAttribute(k,v===true?"":v)}
+  for(const c of kids.flat())if(c!=null&&c!==false)el.append(c);
+  return el;
+}
+const ICON={
+  mark:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-5-6 5z"/></svg>',
+  play:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>',
+  stop:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h12v12H6z"/></svg>',
+  flame:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c1 4 6 6.500 6 12a6 6 0 0 1-12 0c0-2.500 1.200-4 2.500-5.500.3 1.500 1 2.500 2 3C10.300 8 10.500 5 12 2z"/></svg>'
+};
+const paras = t => String(t||"").split(/\n+/).filter(Boolean).map(x=>h("p",null,x));
+const HUES=["#F0CB7E","#8FC7F2","#F2A6B4","#A5DDB9","#C9B4F2","#F2B98A"];
+const avatar = n => h("div",{class:"av","aria-hidden":"true",style:"background:"+HUES[parseInt(hash(n).slice(0,5),36)%HUES.length]},(n.trim()[0]||"?").toUpperCase());
+
+let toastTimer;
+function toast(msg,action,fn){
+  const t=$("#toast");t.replaceChildren(h("span",null,msg));
+  if(action)t.append(h("button",{onclick:()=>{t.hidden=true;fn()}},action));else t.append(h("span",{style:"width:6px"}));
+  t.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.hidden=true,action?6000:2800);
+}
+function dialog(title,text,...kids){
+  const d=$("#dlg");d.replaceChildren(h("h2",null,title),text?h("p",null,text):null,h("div",{class:"stack"},kids));
+  if(!d.open)d.showModal();return d;
+}
+const closeDlg = () => $("#dlg").close();
+async function copy(text,okMsg){
+  let ok=false;
+  try{await navigator.clipboard.writeText(text);ok=true}catch(e){
+    const ta=h("textarea",{style:"position:fixed;top:0;opacity:0",readonly:true});ta.value=text;document.body.append(ta);
+    ta.select();ta.setSelectionRange(0,text.length);try{ok=document.execCommand("copy")}catch(_){}ta.remove();
+  }
+  if(ok) return toast(okMsg);
+  const ta=h("textarea",{readonly:true,rows:8});ta.value=text;
+  dialog("Copy this text","Your browser blocked automatic copying. Tap in the box, select all, and copy.",ta,h("button",{class:"btn",onclick:closeDlg},"Close"));
+  ta.select();
+}
+
+/* ───────────── Scene skins ───────────── */
+let speaking=null;
+function stopVoice(){if("speechSynthesis" in window)speechSynthesis.cancel();if(speaking){speaking.innerHTML=ICON.play;speaking.setAttribute("aria-label","Play voicemail");speaking=null}}
+function scene(c){
+  const msgs=Array.isArray(c.scenario)?c.scenario:null, text=msgs?msgs.map(m=>(m.from?m.from+": ":"")+m.text).join("\n"):c.scenario;
+  const from=c.from||"Unknown";
+  if(c.format==="slack"&&msgs) return h("div",{class:"scene slack"},h("div",{class:"hd"},c.title||"#general"),
+    msgs.map(m=>h("div",{class:"msg"},avatar(m.from||"?"),h("div",{class:"who"},m.from||""),h("div",{class:"txt"},m.text))));
+  if(c.format==="text"&&msgs){let prev="";return h("div",{class:"scene sms"},c.title?h("div",{class:"hd"},c.title):null,
+    msgs.flatMap(m=>{const me=/^(me|you)$/i.test(m.from||""),w=!me&&m.from!==prev?h("div",{class:"who"},m.from||""):null;prev=m.from;return [w,h("div",{class:"bub"+(me?" me":"")},m.text)]}))}
+  if(c.format==="email") return h("div",{class:"scene email"},h("dl",null,h("dt",null,"From"),h("dd",null,from),h("dt",null,"Subject"),h("dd",{class:"subj"},c.title||"(no subject)")),paras(text));
+  if(c.format==="voicemail"){
+    const canPlay="speechSynthesis" in window;
+    const b=canPlay&&h("button",{class:"play","aria-label":"Play voicemail",html:ICON.play,onclick:()=>{
+      if(speaking===b)return stopVoice();stopVoice();
+      const u=new SpeechSynthesisUtterance(text);u.lang="en-US";u.rate=1.05;u.onend=u.onerror=()=>{if(speaking===b)stopVoice()};
+      speaking=b;b.innerHTML=ICON.stop;b.setAttribute("aria-label","Stop voicemail");speechSynthesis.speak(u)}});
+    return h("div",{class:"scene vm"},h("div",{class:"hd"},b,h("div",null,from,h("small",null,"Voicemail"+(c.title?", "+c.title:"")))),paras(text));
+  }
+  return h("div",{class:"scene post"},h("div",{class:"by"},avatar(from),h("span",null,c.format==="aita"?from+" in AITA":from)),c.title?h("h2",null,c.title):null,paras(text));
+}
+
+/* ───────────── Feed rendering ───────────── */
+const feed=$("#feed");
+function buildItem(card,retry){
+  const el=h("article",{class:"item","data-id":card.id,"aria-label":card.module+" "+card.topic});
+  const mark=h("button",{class:"mark","aria-pressed":String(saved(card)),"aria-label":"Bookmark",html:ICON.mark,onclick:()=>{
+    const on=!saved(card);S.bookmarks=on?[...S.bookmarks,card.id]:S.bookmarks.filter(x=>x!==card.id);save();
+    document.querySelectorAll('.item[data-id="'+card.id+'"] .mark').forEach(m=>m.setAttribute("aria-pressed",String(on)));
+    toast(on?"Bookmarked for final review":"Bookmark removed")}});
+  const order=[0,1,2,3];
+  if(!card.fixed)for(let i=3;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}
+  const sheet=h("div",{class:"sheet"},
+    retry?h("div",{class:"again"},"You missed this one. Take another shot."):null,
+    scene(card),h("div",{class:"ask"},card.question));
+  const box=h("div",{class:"choices"});
+  const btns=order.map((ci,n)=>h("button",{class:"choice",onclick:()=>choose(ci)},card.fixed?h("b",null,"ABCD"[n]):null,h("span",null,card.choices[ci])));
+  box.append(...btns);sheet.append(box);
+  function choose(ci){
+    if(btns[0].disabled)return;
+    const ok=ci===card.answer;
+    stopVoice();
+    btns.forEach((b,n)=>{b.disabled=true;
+      if(order[n]===card.answer){b.classList.add("right");b.append(h("b",null,ok?"✓ You got it":"✓ Correct"))}
+      else if(order[n]===ci){b.classList.add("wrong");b.append(h("b",null,"✗ Your pick"))}});
+    const before=levelInfo().name, gain=record(card,ok,card.choices[ci]);
+    const res=h("div",{class:"result "+(ok?"ok":"bad"),role:"status"},
+      h("div",{class:"stampRow"},h("div",{class:"stamp"},ok?"No exceptions noted":"Exception noted"),h("div",{class:"gain"},"+"+gain+" XP")),
+      h("div",null,h("h3",null,"The verdict"),h("p",null,card.verdict)),
+      card.trap?h("div",null,h("h3",null,"The trap"),h("p",null,card.trap)):null,
+      card.rule?h("div",{class:"ruleBox"},h("h3",null,"The rule"),h("p",null,card.rule)):null,
+      h("div",{class:"after"},h("span",null,ok?"":"This card will come back around."),h("button",{class:"link",onclick:()=>removeCard(card)},"Remove card")));
+    sheet.append(res);
+    renderHeader();
+    const now=levelInfo().name;if(now!==before)toast("Promoted to "+now);
+    const last=feed.lastElementChild;if(last&&last.classList.contains("end"))last.remove();
+    fillAhead();
+    requestAnimationFrame(()=>{
+      const f=feed.getBoundingClientRect(),r=res.getBoundingClientRect();
+      const over=r.bottom+16-f.bottom, room=r.top-f.top-f.height*.3;
+      if(over>0)feed.scrollBy({top:Math.min(over,Math.max(room,0)),behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});
+    });
+  }
+  el.append(h("div",{class:"folderTop"},h("div",{class:"tab"},card.module+" "+card.topic),mark),sheet);
+  return el;
+}
+function removeCard(card){
+  const snap=JSON.stringify(S);
+  S.cards=S.cards.filter(c=>c.id!==card.id);delete S.stats[card.id];
+  S.retries=S.retries.filter(r=>r.id!==card.id);S.bookmarks=S.bookmarks.filter(x=>x!==card.id);
+  rebuildMastery();save();rebuildFeed();
+  toast("Card and its results removed","Undo",()=>{S=JSON.parse(snap);save();rebuildFeed();renderAll()});
+}
+function setMode(m){feedMode=m;done=new Set();rebuildFeed()}
+function startDrill(t){feedMode={type:"drill",exam:t.exam,module:t.module,topic:t.topic};done=new Set();rebuildFeed();go("feed")}
+function endItem(){
+  const open=live.size, kids=[], add=(label,fn,pri)=>kids.push(h("button",{class:"btn"+(pri?" pri":""),onclick:fn},label));
+  let title,text;
+  const scope=S.cards.filter(inScope), examDeck=S.cards.filter(inExam);
+  if(open){title="That’s the end of the stack";text=plural(open,"card")+" above "+(open===1?"is":"are")+" still unanswered.";add("Bring "+(open===1?"it":"them")+" back",rebuildFeed,true)}
+  else if(feedMode.type==="drill"){title="Drill finished";const t=S.mastery[feedMode.exam+"|"+feedMode.module+"|"+norm(feedMode.topic)];
+    text=(t?feedMode.topic+" is at "+t.accuracy+"%. ":"")+"More cards on it will sharpen this further.";add("Back to the feed",()=>setMode({type:"auto"}),true);add("Run this drill again",()=>setMode(feedMode));if(topicsMissed().length)add("Copy missed topics prompt",copyMissed)}
+  else if(feedMode.type==="saved"){title=scope.length?"Bookmarks done":"No bookmarks yet";text=scope.length?"That was all of them.":"Tap the bookmark on any card to save it for final review.";add("Back to the feed",()=>setMode({type:"auto"}),true)}
+  else if(!examDeck.length){title="No "+(S.exam==="Mix"?"":S.exam+" ")+"cards yet";text="Paste a batch from Claude and they show up here.";add("Import cards",()=>go("import"),true)}
+  else if(feedMode.type==="auto"&&phaseOf(focusExam())==="final"){
+    title=scope.length?"Final review done":"Nothing to review";
+    text=scope.length?"You’ve been through every card you missed or bookmarked.":"Final review only shows cards you’ve missed or bookmarked, and there aren’t any.";
+    if(scope.length)add("Run them again",()=>setMode({type:"auto"}),true);add("Open the full deck",()=>setMode({type:"all"}),!scope.length)}
+  else{
+    title="Feed cleared";
+    const dues=examDeck.map(c=>(S.stats[c.id]||{}).due||0).filter(Boolean).sort((a,b)=>a-b);
+    const n=dues[0]?Math.max(1,Math.round((new Date(dues[0]).setHours(0,0,0,0)-parseDay(dayStr()))/864e5)):0;
+    text="You’ve answered everything that’s due."+(n?" The next card comes back "+(n===1?"tomorrow":"in "+n+" days")+".":"")+" Add a new batch, or go again now.";
+    add("Import more cards",()=>go("import"),true);add("Go through them all again",()=>setMode({type:"all"}));
+  }
+  return h("div",{class:"item end"},h("h2",null,title),h("p",null,text),h("div",{class:"stack"},kids));
+}
+function fillAhead(){
+  for(let guard=0;guard<4;guard++){
+    const last=feed.lastElementChild;
+    if(last&&last.classList.contains("end"))return;
+    if(last&&feed.children.length>1&&feed.scrollHeight-feed.scrollTop-feed.clientHeight>feed.clientHeight*.9&&live.size>1)return;
+    const p=pickNext();
+    if(!p){feed.append(endItem());return}
+    S.seq++;lastId=p.card.id;lastModule=p.card.module;live.add(p.card.id);
+    feed.append(buildItem(p.card,p.retry));
+  }
+}
+function rebuildFeed(){stopVoice();live=new Set();lastId=null;feed.replaceChildren();feed.scrollTop=0;feedTop=0;renderMode();fillAhead()}
+feed.addEventListener("scroll",()=>fillAhead(),{passive:true});
+function renderMode(){
+  const b=$("#modebar"), ph=phaseOf(focusExam());let t="",exit=true;
+  if(feedMode.type==="drill")t="Drilling "+feedMode.module+" "+feedMode.topic;
+  else if(feedMode.type==="saved")t="Bookmarked cards";
+  else if(feedMode.type==="all")t="Full deck";
+  else{exit=false;if(ph==="crunch")t="Crunch mode: weak spots first";if(ph==="final")t="Final review: misses and bookmarks only"}
+  b.hidden=!t;b.replaceChildren(h("span",null,t),exit?h("button",{onclick:()=>setMode({type:"auto"})},"Exit"):"");
+}
+
+/* ───────────── Header ───────────── */
+function levelInfo(){
+  let i=0;while(i<LEVELS.length-1&&S.xp>=LEVELS[i+1][0])i++;
+  const lo=LEVELS[i][0],hi=(LEVELS[i+1]||[null])[0];
+  return {name:LEVELS[i][1],pct:hi?100*(S.xp-lo)/(hi-lo):100,hi};
+}
+function badgeText(){
+  const e=focusExam(),d=daysLeft(e),p=S.exam==="Mix"?e+": ":"";
+  return d===null?"Set exam date":d<0?p+"date passed":d===0?p+"today":p+plural(d,"day")+" left";
+}
+function renderHeader(){
+  document.querySelectorAll("[data-exam]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.exam===S.exam)));
+  document.documentElement.dataset.phase=phaseOf(focusExam());
+  const b=$("#badge");b.textContent=badgeText();b.setAttribute("aria-label",badgeText()+". Edit exam dates");
+  const l=levelInfo();$("#lvl").textContent=l.name;$("#xpFill").style.width=l.pct+"%";
+  $("#xpTrack").setAttribute("aria-valuemax",l.hi||S.xp);$("#xpTrack").setAttribute("aria-valuenow",S.xp);
+  $("#xpText").textContent=l.hi?S.xp+" / "+l.hi+" XP":S.xp+" XP";
+  const s=$("#streak");s.className="streak"+(S.streak>=3?" hot":"");s.innerHTML=ICON.flame;s.append(S.streak+" in a row");
+}
+
+/* ───────────── Study Coach ───────────── */
+function missedPrompt(){
+  const list=topicsMissed().slice(0,8), exams=S.exam==="Mix"?["FAR","AUD"].filter(e=>list.some(t=>t.exam===e)):[S.exam];
+  const when=exams.map(e=>{const d=daysLeft(e);return d!==null&&d>=0?e+" on "+fmtDay(parseDay(S.dates[e]),true)+" ("+plural(d,"day")+" away)":e}).join(" and ");
+  const n=Math.min(20,Math.max(8,list.length*3));
+  return `I'm studying for the CPA exam: ${when}. My Becker PDF is attached. Using that PDF, write ${n} new practice cards on the topics I keep missing, with more cards for the topics higher on this list.
+
+Topics I missed most:
+${list.map((t,i)=>{
+  const ex=S.cards.filter(c=>topicKey(c)===topicKey(t)&&missed(c)).sort((a,b)=>S.stats[b.id].wrongCount-S.stats[a.id].wrongCount).slice(0,2);
+  return `${i+1}. ${t.exam} ${t.module}, ${t.topic}: ${t.accuracy}% correct, missed ${t.wrongCount} of ${t.attempts}`+ex.map(c=>`\n   - Asked: "${c.question}" I picked "${S.stats[c.id].lastMiss}". Correct: "${c.choices[c.answer]}". Rule: ${c.rule||c.verdict}`).join("");
+}).join("\n")}
+
+Test the same rules from new angles with new numbers and facts. Don't reuse the questions above.
+
+${STYLE_SPEC}
+
+${FORMAT_SPEC}`;
+}
+function copyMissed(){copy(missedPrompt(),"Prompt copied. Paste it into Claude with your PDF.")}
+function newCardsPrompt(){
+  return `I'm studying for the CPA exam. My Becker PDF is attached. Using that PDF, write 12 practice cards covering its most heavily tested points.
+
+${STYLE_SPEC}
+
+${FORMAT_SPEC}`;
+}
+function phaseCopy(e){
+  const d=daysLeft(e),ph=phaseOf(e),D=parseDay(S.dates[e]);
+  if(d===null)return ["No date set","Add your "+e+" date to turn on pacing."];
+  if(ph==="past")return [e+" is behind you","The feed is back to a balanced mix. Update the date if you’re sitting again."];
+  if(d===0)return [e+" is today","Skim your bookmarks, eat something, and go. You’ve done the work."];
+  if(ph==="final")return ["Final review, "+plural(d,"day")+" to "+e,"No new material. The feed only shows cards you’ve missed or bookmarked."];
+  const deck=S.cards.filter(c=>c.exam===e), unseen=deck.filter(c=>!(S.stats[c.id]||{}).attempts).length, study=Math.max(1,d-FINAL_DAYS);
+  const pace=unseen?" "+plural(Math.ceil(unseen/study),"new card")+" a day clears your "+unseen+" unseen before final review starts "+fmtDay(shift(D,-FINAL_DAYS))+".":deck.length?" You’ve seen every "+e+" card you have, so import more.":" You have no "+e+" cards yet.";
+  if(ph==="crunch")return ["Crunch mode, "+d+" days to "+e,"Weak spots jump the line, then the heaviest Blueprint areas."+pace];
+  return ["Steady pace, "+d+" days to "+e,"Balanced feed across every module. Crunch mode starts "+fmtDay(shift(D,-CRUNCH_DAYS))+"."+pace];
+}
+function renderCoach(){
+  const v=$("#coachView"), openMods=new Set([...v.querySelectorAll("details[open]")].map(d=>d.dataset.m)), top=v.scrollTop;
+  const ranked=rankedTopics(), worst=ranked[0], unseen=S.cards.filter(c=>inExam(c)&&!(S.stats[c.id]||{}).attempts);
+  let banner;
+  if(worst&&(worst.weak||worst.accuracy<100||!unseen.length)){
+    banner=h("div",{class:"next"},h("h1",null,worst.module+" "+worst.topic),
+      h("p",null,worst.accuracy+"% correct, missed "+worst.wrongCount+" of "+worst.attempts+"."+(worst.weak?"":" It’s your lowest score, though not a weak spot.")),
+      h("button",{class:"btn",onclick:()=>startDrill(worst)},worst.weak?"Drill this weak spot":"Drill this topic"));
+  }else if(unseen.length){
+    const c=[...unseen].sort((a,b)=>areaMid(b)-areaMid(a))[0];
+    banner=h("div",{class:"next"},h("h1",null,c.module+" "+c.topic),h("p",null,worst?"No misses so far. This is the heaviest-weighted topic you haven’t tried.":"Answer a few cards and your weakest topic takes this spot. Until then, start here."),
+      h("button",{class:"btn",onclick:()=>startDrill(c)},"Start this topic"));
+  }else banner=h("div",{class:"next"},h("h1",null,"No cards to study yet"),h("p",null,"Import a batch for this exam to get going."),h("button",{class:"btn",onclick:()=>go("import")},"Import cards"));
+
+  const nMissed=topicsMissed().length;
+  const prompt=h("div",null,h("button",{class:"btn",onclick:copyMissed,disabled:!nMissed},"Copy missed topics prompt"),
+    h("p",{class:"muted",style:"margin-top:8px"},nMissed?"Covers your "+(nMissed===1?"missed topic":Math.min(nMissed,8)+" most-missed topics")+". Paste it into Claude with your Becker PDF, then bring the cards back to Import.":"Fills in after your first miss."));
+
+  const exams=S.exam==="Mix"?["FAR","AUD"]:[S.exam];
+  const pacing=h("div",{id:"pacing"},h("h2",null,"Exam pacing"),
+    h("div",{class:"stack"},exams.map(e=>{const [a,b]=phaseCopy(e);return h("div",null,h("p",{class:"phase",style:phaseOf(e)==="final"?"color:var(--red)":"color:var(--manila)"},a),h("p",{class:"muted"},b))})),
+    h("div",{class:"dates"},["FAR","AUD"].map(e=>{const i=h("input",{type:"date"});i.value=S.dates[e]||"";
+      i.addEventListener("change",()=>{S.dates[e]=i.value;save();feedMode={type:"auto"};done=new Set();renderHeader();rebuildFeed();const f=phaseOf(e);toast(i.value?e+" date saved"+(f==="crunch"?". Crunch mode is on.":f==="final"?". Final review is on.":"."):e+" date cleared.");});
+      i.addEventListener("blur",()=>renderCoach());
+      return h("label",null,e+" exam date",i)})));
+
+  const mods=h("div",null,h("h2",null,"Accuracy by module"));
+  for(const e of exams){
+    const map=new Map();
+    for(const c of S.cards)if(c.exam===e){if(!map.has(c.module))map.set(c.module,new Map());const t=map.get(c.module),k=topicKey(c);if(!t.has(k))t.set(k,{c,n:0});t.get(k).n++}
+    const names=[...map.keys()].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));
+    if(exams.length>1)mods.append(h("p",{style:"font-weight:700;margin:14px 0 8px"},e));
+    if(!names.length){mods.append(h("p",{class:"muted"},"No "+e+" cards yet."));continue}
+    const list=h("div",{class:"mods"});
+    for(const m of names){
+      const topics=[...map.get(m).entries()];let at=0,ok=0,n=0;
+      topics.forEach(([k,t])=>{const s=S.mastery[k];n+=t.n;if(s){at+=s.attempts;ok+=s.correctCount}});
+      const pct=at?Math.round(100*ok/at):null, low=at&&ok/at<WEAK_BELOW/100;
+      list.append(h("details",{class:"mod","data-m":m,open:openMods.has(m)},
+        h("summary",null,h("div",{class:"mrow"},h("span",null,h("strong",null,m+" "),h("em",null,MODULE_NAMES[m]||"")),h("span",{class:"pct "+(at?low?"low":"good":"none")},at?pct+"%":"Not started")),
+          h("div",{class:"track"+(low?" lowbar":""),role:"img","aria-label":at?m+" accuracy "+pct+"%":m+" not started"},h("i",{style:"width:"+(at?Math.max(pct,2):0)+"%"})),
+          h("em",{class:"muted",style:"font-style:normal;font-size:14px"},plural(n,"card")+(at?", "+plural(at,"answer"):""))),
+        topics.sort((a,b)=>((S.mastery[a[0]]||{accuracy:101}).accuracy)-((S.mastery[b[0]]||{accuracy:101}).accuracy)).map(([k,t])=>{const s=S.mastery[k];
+          return h("div",{class:"topic"},h("div",null,t.c.topic,h("small",{class:s&&s.weak?"low":""},s?s.accuracy+"% correct"+(s.weak?", weak spot":""):"Not started")),h("button",{"aria-label":"Drill "+t.c.topic,onclick:()=>startDrill(t.c)},"Drill"))})));
+    }
+    mods.append(list);
+    const gap=[1,2,3,4,5,6].map(x=>e[0]+x).filter(x=>!map.has(x));
+    if(gap.length)mods.append(h("p",{class:"muted",style:"margin-top:8px"},"No cards yet for "+(gap.length>1?gap.slice(0,-1).join(", ")+" or "+gap.at(-1):gap[0])+"."));
+  }
+  mods.append(h("p",{class:"muted",style:"margin-top:8px"},"The line on each bar marks 70%. A topic is a weak spot when it’s under that or missed twice. Three right in a row clears the second kind."));
+
+  const bm=S.cards.filter(c=>inExam(c)&&saved(c)).length, tot=Object.values(S.stats).reduce((s,x)=>s+x.attempts,0);
+  const facts=h("div",null,h("h2",null,"Your record"),h("dl",{class:"facts"},[["Days in a row",[dayStr(),dayStr(shift(new Date(),-1))].includes(S.day.last)?S.day.count:0],["Best answer streak",S.best],["Cards answered",tot],["Bookmarked",bm]].map(([a,b])=>h("div",null,h("dt",null,a),h("dd",null,String(b))))),
+    bm?h("button",{class:"btn",style:"margin-top:14px",onclick:()=>{setMode({type:"saved"});go("feed")}},"Review bookmarks"):null);
+
+  v.replaceChildren(h("div",{class:"page"},h("div",{class:"stack"},banner,prompt),pacing,mods,facts));v.scrollTop=top;
+}
+
+/* ───────────── Import ───────────── */
+function extractObjects(text){
+  const out=[];let i=0,broken=0;
+  while((i=text.indexOf("{",i))>=0){
+    let depth=0,str=false,j=i,end=-1;
+    for(;j<text.length;j++){const ch=text[j];
+      if(str){if(ch==="\\")j++;else if(ch==='"')str=false}
+      else if(ch==='"')str=true;else if(ch==="{")depth++;else if(ch==="}"&&--depth===0){end=j;break}}
+    if(end<0){i++;broken=1;continue}
+    const chunk=text.slice(i,end+1);let o;
+    for(const t of [chunk,chunk.replace(/,\s*([}\]])/g,"$1"),chunk.replace(/,\s*([}\]])/g,"$1").replace(/[\n\r\t]+/g," ")]){try{o=JSON.parse(t);break}catch(e){}}
+    if(o===undefined){out.push({bad:"isn’t valid JSON",chunk});i=end+1;continue}
+    if(Array.isArray(o.cards))out.push(...o.cards.map(c=>({o:c})));else if(!(broken&&o.text!==undefined&&!o.question))out.push({o});
+    i=end+1;
+  }
+  return {items:out,cut:broken};
+}
+function parseBatch(text){
+  let r=extractObjects(text);
+  if(!r.items.some(x=>x.o)&&/[“”]/.test(text)){const r2=extractObjects(text.replace(/[“”]/g,'"'));if(r2.items.some(x=>x.o))r=r2}
+  return r;
+}
+function cleanCard(o){
+  if(!o||typeof o!=="object")throw "isn’t a card object";
+  const str=x=>typeof x==="string"||typeof x==="number"?String(x).trim():"";
+  const rawMod=str(o.module);
+  let exam=str(o.exam).toUpperCase();
+  if(!/^(FAR|AUD)$/.test(exam)){if(/^F(AR)?\s*-?\d/i.test(rawMod))exam="FAR";else if(/^A(UD)?\s*-?\d/i.test(rawMod))exam="AUD";else throw 'needs "exam" set to FAR or AUD'}
+  const mm=/^(?:FAR|AUD|F|A)\s*[-:]?\s*(\d+)/i.exec(rawMod);
+  const module=mm?exam[0]+mm[1]:rawMod; if(!module)throw 'is missing "module"';
+  const topic=str(o.topic); if(!topic)throw 'is missing "topic"';
+  let scenario=o.scenario??o.messages;
+  if(Array.isArray(scenario)){scenario=scenario.map(m=>typeof m==="string"?{from:"",text:m}:{from:str(m&&(m.from??m.name)),text:str(m&&(m.text??m.message))}).filter(m=>m.text);if(!scenario.length)scenario=""}
+  else scenario=str(scenario);
+  if(!scenario)throw 'is missing "scenario"';
+  const question=str(o.question); if(!question)throw 'is missing "question"';
+  let choices=o.choices??o.options;
+  if(choices&&!Array.isArray(choices)&&typeof choices==="object")choices=["A","B","C","D"].map(k=>choices[k]??choices[k.toLowerCase()]);
+  if(!Array.isArray(choices)||choices.length!==4)throw "needs exactly 4 choices";
+  choices=choices.map(str); if(choices.some(c=>!c))throw "has an empty choice";
+  let a=o.answer??o.correct??o.correctAnswer, answer=-1;
+  if(typeof a==="number")answer=a;
+  else{a=str(a);answer=choices.findIndex(c=>norm(c)===norm(a)&&norm(a)!=="");if(answer<0)answer=choices.indexOf(a);
+    if(answer<0){const L=/^\(?([A-D])(?:[).:\s]|$)/i.exec(a);if(L)answer="ABCD".indexOf(L[1].toUpperCase());else if(/^[0-3]$/.test(a))answer=+a}}
+  if(!(answer>=0&&answer<=3&&Number.isInteger(answer)))throw '"answer" doesn’t match any choice';
+  if(choices.every((c,i)=>new RegExp("^\\(?"+"ABCD"[i]+"[).:]\\s*","i").test(c)))choices=choices.map(c=>c.replace(/^\(?[A-D][).:]\s*/i,""));
+  if(new Set(choices.map(c=>c.toLowerCase())).size<4)throw "has two identical choices";
+  const verdict=str(o.verdict??o.explanation); if(!verdict)throw 'is missing "verdict"';
+  const f=str(o.format).toLowerCase(), format=/slack/.test(f)?"slack":/aita|reddit/.test(f)?"aita":/mail/.test(f)&&!/voice/.test(f)?"email":/voice/.test(f)?"voicemail":/text|sms/.test(f)?"text":Array.isArray(scenario)?"slack":"aita";
+  const area=str(o.area).toUpperCase().replace(/^AREA\s*/,"").replace(/^[1-4]$/,d=>["I","II","III","IV"][d-1]);
+  const c={exam,module,topic,format,title:str(o.title),from:str(o.from),scenario,question,choices,answer,verdict,trap:str(o.trap),rule:str(o.rule??o.mnemonic)};
+  if((AREAS[exam]||{})[area])c.area=area;
+  if(/\b(both|all|none|neither) of the (above|below)|\b(choice|option|answer)s? [A-D]\b/i.test(choices.join(" ")+" "+verdict+" "+c.trap))c.fixed=true;
+  c.id=cardId(c);return c;
+}
+function importText(text){
+  const {items,cut}=parseBatch(text);
+  const b=items.find(x=>x.o&&x.o.auditfeedBackup);
+  if(b)return {backup:b.o.auditfeedBackup};
+  const have=new Set(S.cards.map(c=>c.id)), added=[], bad=[];let dup=0;
+  items.forEach((x,i)=>{try{if(x.bad)throw x.bad;const c=cleanCard(x.o);if(have.has(c.id))dup++;else{have.add(c.id);added.push(c)}}catch(e){bad.push("Card "+(i+1)+" "+(typeof e==="string"?e:"couldn’t be read"))}});
+  return {added,dup,bad,cut,found:items.length};
+}
+function renderImport(){
+  const v=$("#importView");
+  const ta=h("textarea",{id:"json",placeholder:"Paste the JSON from Claude here",autocapitalize:"off",autocorrect:"off",autocomplete:"off",spellcheck:"false","aria-label":"Card JSON"});
+  const out=h("div",{"aria-live":"polite"});
+  const say=(cls,msg,list,btn)=>out.replaceChildren(h("div",{class:"out "+cls},h("p",null,msg),list&&list.length?h("ul",null,list.map(x=>h("li",null,x))):null),btn||"");
+  const add=()=>{
+    const t=ta.value.trim();
+    if(!t)return say("err","The box is empty. Paste a batch of cards first.");
+    const r=importText(t);
+    if(r.backup)return dialog("Restore this backup?","It replaces the cards and progress in this app now.",h("button",{class:"btn pri",onclick:()=>{S={...freshState(),...r.backup};rebuildMastery();save();closeDlg();setMode({type:"auto"});renderAll();toast("Backup restored")}},"Restore backup"),h("button",{class:"btn",onclick:closeDlg},"Cancel"));
+    if(!r.found)return say("err","No cards found. Paste the whole JSON block, starting with [ and ending with ].");
+    const probs=r.bad.length>6?[...r.bad.slice(0,6),"and "+(r.bad.length-6)+" more"]:r.bad;
+    if(r.cut)probs.push("The end of the paste looks cut off, so the last card may be missing.");
+    const dup=r.dup?" "+plural(r.dup,"duplicate")+" skipped.":"";
+    if(!r.added.length)return say("err","No cards added."+dup,probs);
+    S.cards.push(...r.added);save();
+    const ex=new Set(r.added.map(c=>c.exam));
+    if(S.exam!=="Mix"&&!ex.has(S.exam)){S.exam=ex.size>1?"Mix":[...ex][0]}
+    renderHeader();setMode({type:"auto"});ta.value="";deck.textContent=deckText();
+    say(r.bad.length?"err":"",plural(r.added.length,"card")+" added to your feed."+dup,probs,h("button",{class:"btn",style:"margin-top:10px",onclick:()=>go("feed")},"Open the feed"));
+  };
+  const deckText=()=>{const f=S.cards.filter(c=>c.exam==="FAR").length;return "Your deck has "+plural(f,"FAR card")+" and "+plural(S.cards.length-f,"AUD card")+"."};
+  const deck=h("p",{class:"muted"},deckText());
+  const sample=JSON.stringify([(({id,starter,...c})=>({...c,answer:c.choices[c.answer]}))(STARTERS[2])],null,2);
+  v.replaceChildren(h("div",{class:"page"},
+    h("div",{class:"stack"},h("h2",{style:"margin:0"},"Import cards"),deck,ta,h("button",{class:"btn pri",onclick:add},"Add cards to feed"),out),
+    h("div",null,h("h2",null,"Make a batch"),h("p",{class:"muted",style:"margin-bottom:10px"},"Copy this prompt, paste it into Claude with a Becker PDF, then paste the reply above."),
+      h("button",{class:"btn",onclick:()=>copy(newCardsPrompt(),"Prompt copied. Paste it into Claude with your PDF.")},"Copy card prompt"),
+      h("details",{class:"fmt"},h("summary",null,"See the card format"),h("pre",null,sample))),
+    h("div",null,h("h2",null,"Backup and reset"),h("p",{class:"muted",style:"margin-bottom:10px"},"Everything lives on this phone only. Deleting the app deletes it. To restore a backup, paste it in the box above."),
+      h("div",{class:"stack"},h("button",{class:"btn",onclick:()=>copy(JSON.stringify({auditfeedBackup:S}),"Backup copied. Paste it into Notes.")},"Copy backup"),
+      h("button",{class:"btn danger",onclick:()=>dialog("Reset progress?","This clears scores, weak spots, XP, streaks, and bookmarks. It can’t be undone.",
+        h("button",{class:"btn danger",onclick:()=>{S={...S,...freshProgress()};afterReset("Progress reset. Your cards are still here.")}},"Reset progress, keep my cards"),
+        h("button",{class:"btn danger",onclick:()=>{S={...freshState(),dates:S.dates,exam:S.exam};afterReset("Back to the 8 starter cards.")}},"Reset and delete imported cards"),
+        h("button",{class:"btn",onclick:closeDlg},"Cancel"))},"Reset progress")))));
+  function afterReset(m){save();closeDlg();setMode({type:"auto"});renderAll();toast(m)}
+}
+
+/* ───────────── Navigation and boot ───────────── */
+let tab="feed",feedTop=0;
+function go(t){
+  if(tab==="feed"&&t!=="feed"){feedTop=feed.scrollTop;stopVoice()}
+  const prev=tab;tab=t;
+  for(const n of ["feed","coach","import"])$("#"+n+"View").hidden=n!==t;
+  document.querySelectorAll("[data-tab]").forEach(b=>b.dataset.tab===t?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current"));
+  if(t==="coach"){renderCoach();if(prev!=="coach")$("#coachView").scrollTop=0}
+  if(t==="import"&&prev!=="import")renderImport();
+  if(t==="feed"){feed.scrollTop=feedTop;fillAhead()}
+}
+function renderAll(){renderHeader();renderMode();if(tab==="coach")renderCoach();if(tab==="import")renderImport()}
+function showNotice(){
+  const n=$("#notice"),p=n.querySelector("p");
+  const standalone=navigator.standalone===true||matchMedia("(display-mode: standalone)").matches, ios=/iPhone|iPad|iPod/.test(navigator.userAgent);
+  if(!storageOK){p.textContent="This browser isn’t saving your progress. It will be lost when you close the page.";n.hidden=false}
+  else if(ios&&!standalone&&!S.seenNotice){p.textContent="Add this to your Home Screen before you start. The installed app keeps its own progress and won’t bring over what you do here.";n.hidden=false}
+  else n.hidden=true;
+}
+$("#notice button").onclick=()=>{S.seenNotice=true;save();$("#notice").hidden=true};
+document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>go(b.dataset.tab));
+document.querySelectorAll("[data-exam]").forEach(b=>b.onclick=()=>{if(S.exam===b.dataset.exam&&feedMode.type==="auto")return;S.exam=b.dataset.exam;save();setMode({type:"auto"});renderAll()});
+$("#badge").onclick=()=>{go("coach");$("#pacing").scrollIntoView({block:"start"})};
+document.addEventListener("visibilitychange",()=>{
+  if(document.hidden){save();stopVoice();return}
+  if(dayStr()!==today){today=dayStr();setMode({type:"auto"})}
+  renderHeader();renderMode();if(tab==="coach")renderCoach();
+});
+rebuildMastery();save();
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist().catch(()=>{})}catch(e){}
+go("feed");renderHeader();rebuildFeed();showNotice();
+</script>
+</body>
+</html>
