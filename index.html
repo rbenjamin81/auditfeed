@@ -766,6 +766,7 @@ function cleanCard(o){
   if(!Array.isArray(choices)||choices.length!==4)throw "needs exactly 4 choices";
   choices=choices.map(str); if(choices.some(c=>!c))throw "has an empty choice";
   let a=o.answer??o.correct??o.correctAnswer, answer=-1;
+  if(a==null&&/^[0-3]$/.test(str(o.correctIndex)))a=+o.correctIndex;
   if(typeof a==="number")answer=a;
   else{a=str(a);answer=choices.findIndex(c=>norm(c)===norm(a)&&norm(a)!=="");if(answer<0)answer=choices.indexOf(a);
     if(answer<0){const L=/^\(?([A-D])(?:[).:\s]|$)/i.exec(a);if(L)answer="ABCD".indexOf(L[1].toUpperCase());else if(/^[0-3]$/.test(a))answer=+a}}
@@ -775,7 +776,7 @@ function cleanCard(o){
   const verdict=str(o.verdict??o.explanation); if(!verdict)throw 'is missing "verdict"';
   const f=str(o.format).toLowerCase(), format=/slack/.test(f)?"slack":/aita|reddit/.test(f)?"aita":/mail/.test(f)&&!/voice/.test(f)?"email":/voice/.test(f)?"voicemail":/text|sms/.test(f)?"text":Array.isArray(scenario)?"slack":"aita";
   const area=str(o.area).toUpperCase().replace(/^AREA\s*/,"").replace(/^[1-4]$/,d=>["I","II","III","IV"][d-1]);
-  const c={exam,module,topic,format,title:str(o.title),from:str(o.from),scenario,question,choices,answer,verdict,trap:str(o.trap),rule:str(o.rule??o.mnemonic)};
+  const c={exam,module,topic,format,title:str(o.title)||str(o.headline),from:str(o.from),scenario,question,choices,answer,verdict,trap:str(o.trap),rule:str(o.rule??o.mnemonic)};
   if((AREAS[exam]||{})[area])c.area=area;
   if(/\b(both|all|none|neither) of the (above|below)|\b(choice|option|answer)s? [A-D]\b/i.test(choices.join(" ")+" "+verdict+" "+c.trap))c.fixed=true;
   c.id=cardId(c);return c;
