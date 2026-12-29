@@ -1,0 +1,73 @@
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/torch/nn/modules/rnn.py:123: UserWarning: dropout option adds dropout after all but last recurrent layer, so non-zero dropout expects num_layers greater than 1, but got dropout=0.2 and num_layers=1
+  warnings.warn(
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/torch/nn/utils/weight_norm.py:143: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+Collecting en-core-web-sm==3.8.0
+  Downloading en_core_web_sm-3.8.0-py3-none-any.whl (12.8 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.8/12.8 MB 68.0 MB/s  0:00:00
+Installing collected packages: en-core-web-sm
+Successfully installed en-core-web-sm-3.8.0
+[38;5;2m✔ Download and installation successful[0m
+You can now load the package via spacy.load('en_core_web_sm')
+1 of 62 af_heart 5.6 It's midnight on December 31 and your goods are on a truck. 
+2 of 62 af_heart 6.28 [FOB](/ˌɛfˌOˈbi/) shipping point: ownership flips the second
+3 of 62 af_heart 5.85 [FOB](/ˌɛfˌOˈbi/) destination: ownership waits until it land
+4 of 62 af_heart 2.73 In a sim, start with the physical count.
+5 of 62 af_heart 4.1 Add what you bought that has already shipped to you, [FOB](/
+6 of 62 af_heart 6.38 Then add what you sold [FOB](/ˌɛfˌOˈbi/) destination that ha
+7 of 62 af_heart 4.5 [FOB](/ˌɛfˌOˈbi/) names the place ownership flips. Read it l
+8 of 62 af_heart 4.75 Somebody's suing. Skip the drama and hunt for one word in th
+9 of 62 af_heart 6.7 Probable and estimable gets booked. Reasonably possible gets
+10 of 62 af_heart 8.47 Now they hand you a range, $100,000 to $400,000. If one numb
+11 of 62 af_heart 4.05 No best estimate? Book the low end and disclose the rest.
+12 of 62 af_heart 2.83 The entry is a loss and a liability.
+13 of 62 af_heart 5.35 If you're the one suing, relax. Gains wait until they're rea
+14 of 62 af_heart 5.92 Net income isn't cash. The indirect method walks it back to 
+15 of 62 af_heart 4.2 Depreciation cut income, but no cash left. Add it back.
+16 of 62 af_heart 4.25 A gain on a sale belongs to investing. Take it out of operat
+17 of 62 af_heart 4.5 Receivables went up, so you made sales and didn't collect. S
+18 of 62 af_heart 3.17 Payables went up, so you kept cash you owe. Add.
+19 of 62 af_heart 5.03 That's the whole pattern. Assets move against cash, and liab
+20 of 62 af_heart 7.6 You sell a machine plus one year of service for $1,200, all 
+21 of 62 af_heart 6.88 Steps one and two: find the contract, then count the promise
+22 of 62 af_heart 7.25 Step three: the price is $1,200. Step four: split it using w
+23 of 62 af_heart 4.4 The machine is two thirds of the value, so it gets two third
+24 of 62 af_heart 6.45 Step five: recognize as you deliver. The machine is revenue 
+25 of 62 af_heart 6.0 Contract, promises, price, split, deliver. Every revenue sim
+26 of 62 af_heart 6.03 Your bond pays 5%. The market wants 6%. Nobody pays full pri
+27 of 62 af_heart 8.45 So a 100,000 dollar bond sells for, say, $96,000. The 4,000 
+28 of 62 af_heart 4.3 Cash interest never changes. It's face times the stated rate
+29 of 62 af_heart 3.67 Expense uses the carrying amount times the market rate.
+30 of 62 af_heart 2.5 The difference chips away at the discount.
+31 of 62 af_heart 4.67 So the carrying amount climbs toward face value, and expense
+32 of 62 af_heart 8.5 You're the lessee. If the lease runs longer than 12 months, 
+33 of 62 af_heart 5.78 It's a finance lease if you're basically buying the thing. P
+34 of 62 af_heart 7.92 Do you end up owning it, or have an option you're sure to us
+35 of 62 af_heart 6.92 A finance lease shows two expenses, amortization and interes
+36 of 62 af_heart 4.55 An operating lease shows one lease cost, usually the same ev
+37 of 62 af_heart 4.72 Balance sheet: same at the start. Income statement: that's w
+38 of 62 af_heart 7.23 Your books say you made $100,000. Your tax return says $60,0
+39 of 62 af_heart 6.72 The return took $40,000 more depreciation this year. That's 
+40 of 62 af_heart 4.47 At 25%, you owe tax on $60,000 now.
+41 of 62 af_heart 5.62 And you'll owe on the other $40,000 later. That's a deferred
+42 of 62 af_heart 4.83 Here's the entry. Expense is the total, split between now an
+43 of 62 af_heart 4.62 Ask one question. Will this make future tax bills bigger or 
+44 of 62 af_heart 7.23 You buy 30% of a company for $300,000. That's usually enough
+45 of 62 af_heart 6.65 They earn $100,000. You pick up your 30% as income, even wit
+46 of 62 af_heart 7.8 They pay $40,000 of dividends. Your $12,000 isn't income. It
+47 of 62 af_heart 3.98 So the dividend entry never touches the income statement.
+48 of 62 af_heart 5.43 Think of a bank account. Their income is a deposit, and thei
+49 of 62 af_heart 5.3 Earnings per share. How much pizza, split by how many people
+50 of 62 af_heart 4.28 Preferred shareholders eat first. Take their dividend off th
+51 of 62 af_heart 3.9 Now count the people. 80,000 shares were there all year.
+52 of 62 af_heart 4.35 Another 20,000 showed up on July 1, so they count for half.
+53 of 62 af_heart 2.8 Divide, and you have basic [EPS](/ˌiˌpiˈɛs/).
+54 of 62 af_heart 6.45 Selling new shares gets time-weighted. A split doesn't. You 
+55 of 62 af_heart 7.3 A city's general fund buys a 60,000 dollar police car. It ge
+56 of 62 af_heart 5.95 The fund statements ask one thing. What did we spend this ye
+57 of 62 af_heart 5.65 The government-wide statements work like a business. The car
+58 of 62 af_heart 4.0 The names for that are measurement focus and basis of accoun
+59 of 62 af_heart 7.03 Watch out for enterprise funds, like the water company. They
+60 of 62 af_heart 4.83 Funds look at this year's spending money. Government-wide lo
+61 of 62 am_michael 31.27 Hey, it's Mike from the warehouse. So the count's done, ther
+62 of 62 af_bella 25.8 Hey, it's Renee. Sorry, I know it's ten at night. So, fun di
